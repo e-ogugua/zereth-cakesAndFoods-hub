@@ -2,10 +2,15 @@
 
 import Link from "next/link"
 import Image from "next/image"
+import { useEffect, useState } from "react"
 import { Facebook, Instagram, MapPin, Phone, Mail } from "lucide-react"
 
 export function Footer() {
-  const currentYear = new Date().getFullYear()
+  const [year, setYear] = useState<number | null>(null)
+
+  useEffect(() => {
+    setYear(new Date().getFullYear())
+  }, [])
 
   return (
     <footer className="bg-primary text-primary-foreground">
@@ -102,7 +107,7 @@ export function Footer() {
 
         <div className="border-t border-white/10 mt-8 pt-6">
           <div className="flex flex-col md:flex-row justify-between items-center text-sm text-primary-foreground/80">
-            <p>&copy; {currentYear} Zereth Cakes Hub. All rights reserved.</p>
+            <p>&copy; {year ? `${year} ` : ""}Zereth Cakes Hub. All rights reserved.</p>
             <div className="flex items-center gap-4 mt-2 md:mt-0">
               <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy</Link>
               <span className="text-primary-foreground/30">•</span>

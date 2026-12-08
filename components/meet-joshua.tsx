@@ -16,7 +16,7 @@ export const MeetJoshua = memo(function MeetJoshua() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6 }}
-      className="section-spacing"
+      className="section-spacing overflow-x-clip"
     >
       <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-serif mb-6 sm:mb-8 text-center text-foreground drop-shadow-md bg-background/50 px-4 sm:px-6 py-2 rounded-lg backdrop-blur-sm">
         Meet Joshua
@@ -45,8 +45,8 @@ export const MeetJoshua = memo(function MeetJoshua() {
 
         <motion.div
           className="xl:w-3/5 text-center xl:text-left"
-          initial={{ opacity: 0, x: 20 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.3 }}
         >

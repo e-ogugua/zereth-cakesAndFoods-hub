@@ -1,7 +1,5 @@
 'use client';
 
-'use client';
-
 import { motion } from 'framer-motion';
 import { Cake, Heart, Star } from 'lucide-react';
 
@@ -16,8 +14,8 @@ export function AboutStats() {
         transition={{ duration: 0.5 }}
       >
         <Cake className="h-12 w-12 mx-auto mb-4 text-primary" />
-        <h3 className="text-4xl font-bold mb-2">5,000+</h3>
-        <p className="text-muted-foreground">Cakes Baked</p>
+        <h3 className="text-4xl font-bold mb-2">Custom</h3>
+        <p className="text-muted-foreground">Cakes for the occasion</p>
       </motion.div>
       
       <motion.div 
@@ -28,8 +26,8 @@ export function AboutStats() {
         transition={{ duration: 0.5, delay: 0.1 }}
       >
         <Heart className="h-12 w-12 mx-auto mb-4 text-primary" />
-        <h3 className="text-4xl font-bold mb-2">2,500+</h3>
-        <p className="text-muted-foreground">Happy Clients</p>
+        <h3 className="text-4xl font-bold mb-2">Enugu</h3>
+        <p className="text-muted-foreground">Bakery orders</p>
       </motion.div>
       
       <motion.div 
@@ -40,8 +38,8 @@ export function AboutStats() {
         transition={{ duration: 0.5, delay: 0.2 }}
       >
         <Star className="h-12 w-12 mx-auto mb-4 text-primary" />
-        <h3 className="text-4xl font-bold mb-2">10+</h3>
-        <p className="text-muted-foreground">Years Experience</p>
+        <h3 className="text-4xl font-bold mb-2">2015</h3>
+        <p className="text-muted-foreground">Baking since</p>
       </motion.div>
     </div>
   );

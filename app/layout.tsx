@@ -13,10 +13,36 @@ const inter = Inter({
   variable: "--font-sans",
   display: 'swap',
 })
+const siteDescription = "Zereth Cakes Hub is a bakery in Enugu for custom cakes, pastries, and orders you confirm with us before they are made."
+
 export const metadata: Metadata = {
-  title: "Zereth Cakes Hub - Cake Marketplace and Custom Design Platform",
-  description: "Modern cake marketplace and custom cake design platform. Create and order custom cakes from local bakers.",
+  metadataBase: new URL("https://zereth-cakes-hub.vercel.app"),
+  title: {
+    default: "Zereth Cakes Hub - Cake Marketplace and Custom Design Platform",
+    template: "%s | Zereth Cakes Hub",
+  },
+  description: siteDescription,
   keywords: "custom cakes, cake marketplace, cake designer, local bakers, custom cake orders, bakery platform",
+  openGraph: {
+    title: "Zereth Cakes Hub",
+    description: siteDescription,
+    url: "https://zereth-cakes-hub.vercel.app",
+    siteName: "Zereth Cakes Hub",
+    locale: "en_NG",
+    type: "website",
+    images: [
+      {
+        url: "/optimized/elegant-wedding-cake-three-tier.webp",
+        alt: "Three-tier wedding cake from Zereth Cakes Hub",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Zereth Cakes Hub",
+    description: siteDescription,
+    images: ["/optimized/elegant-wedding-cake-three-tier.webp"],
+  },
 }
 
 export default function RootLayout({
@@ -25,7 +51,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <body className="min-h-screen bg-background font-sans antialiased text-foreground">
         <ThemeProvider
           attribute="class"
