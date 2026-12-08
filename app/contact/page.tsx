@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -30,6 +30,13 @@ type FormData = z.infer<typeof formSchema>;
 export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedOccasion, setSelectedOccasion] = useState('');
+  const [minDate, setMinDate] = useState('');
+
+  useEffect(() => {
+    const now = new Date();
+    const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+    setMinDate(local.toISOString().split('T')[0]);
+  }, []);
 
   const {
     register,
@@ -255,7 +262,7 @@ export default function ContactPage() {
                       id="event-date"
                       type="date"
                       {...register('date')}
-                      min={new Date().toISOString().split('T')[0]}
+                      min={minDate || undefined}
                       className="h-12 px-4 text-foreground bg-background border-border/70 hover:border-foreground/30 focus-visible:ring-2 focus-visible:ring-primary/50"
                     />
                   </div>

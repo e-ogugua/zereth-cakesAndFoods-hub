@@ -4,39 +4,39 @@ import { memo } from "react"
 const trustStats = [
   {
     icon: Users,
-    number: "10,000+",
-    label: "Happy Customers",
-    description: "Celebrating life's moments",
+    number: "Custom",
+    label: "Cakes to order",
+    description: "Designed around your celebration",
   },
   {
     icon: Shield,
-    number: "500+",
-    label: "Verified Bakers",
-    description: "Skilled artisan partners",
+    number: "Local",
+    label: "Artisan bakers",
+    description: "Independent bakers on the catalog",
   },
   {
     icon: Clock,
-    number: "24/7",
-    label: "Customer Support",
-    description: "Always here to help",
+    number: "Direct",
+    label: "Customer support",
+    description: "Phone or email during bakery hours",
   },
   {
     icon: Truck,
-    number: "Same Day",
-    label: "Delivery Available",
-    description: "In select areas",
+    number: "Enugu",
+    label: "Pickup and delivery",
+    description: "Ask what is possible for your address",
   },
   {
     icon: Award,
-    number: "4.9/5",
-    label: "Average Rating",
-    description: "From verified reviews",
+    number: "By hand",
+    label: "Baked to order",
+    description: "Each cake is made for the request",
   },
   {
     icon: Heart,
-    number: "99%",
-    label: "Satisfaction Rate",
-    description: "Customer happiness guaranteed",
+    number: "Care",
+    label: "In the details",
+    description: "We confirm design and price with you",
   },
 ]
 
@@ -47,9 +47,9 @@ export const TrustIndicators = memo(function TrustIndicators() {
     <section className="section-spacing bg-muted/30">
       <div className="container mx-auto container-spacing">
         <div className="text-center mb-8 sm:mb-12">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-4">Trusted by Thousands</h2>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-4">How ordering works</h2>
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
-            Join our community of cake lovers and talented bakers creating sweet memories together
+            Browse the catalog, then talk with us about the cake, the date, and delivery before anything is confirmed.
           </p>
         </div>
 

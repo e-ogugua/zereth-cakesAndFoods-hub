@@ -19,6 +19,13 @@ import {
 } from "lucide-react"
 import { OptimizedImage } from "@/components/ui/optimized-image"
 
+function formatCatalogDate(isoDate: string) {
+  const [year, month, day] = isoDate.split("-").map(Number)
+  if (!year || !month || !day) return isoDate
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+  return `${months[month - 1]} ${day}, ${year}`
+}
+
 // Sample data - in a real app, this would come from API
 const dashboardData = {
   stats: {
@@ -219,7 +226,7 @@ export default function BakerDashboard() {
                         <div className="text-right">
                           <div className="font-medium">${order.amount}</div>
                           <div className="text-sm text-muted-foreground">
-                            Due: {new Date(order.deliveryDate).toLocaleDateString()}
+                            Due: {formatCatalogDate(order.deliveryDate)}
                           </div>
                         </div>
 
@@ -270,7 +277,7 @@ export default function BakerDashboard() {
                         </div>
                         <div>
                           <p className="text-sm text-muted-foreground">Delivery Date</p>
-                          <p className="font-medium">{new Date(order.deliveryDate).toLocaleDateString()}</p>
+                          <p className="font-medium">{formatCatalogDate(order.deliveryDate)}</p>
                         </div>
                       </div>
 

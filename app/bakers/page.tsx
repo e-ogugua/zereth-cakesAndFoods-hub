@@ -1,56 +1,10 @@
+import Link from "next/link"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Star, MapPin, Clock, Award } from "lucide-react"
 import { CustomImage } from "@/components/ui/Image"
-
-const bakers = [
-  {
-    id: "sarah-baker",
-    name: "Sarah Johnson",
-    businessName: "Sarah's Sweet Creations",
-    bio: "Passionate baker specializing in custom wedding cakes and elegant desserts. Every cake tells a story.",
-    specialties: ["Wedding Cakes", "Custom Designs", "Fondant Work"],
-    yearsExperience: 8,
-    rating: 4.9,
-    totalReviews: 127,
-    isVerified: true,
-    deliveryZones: ["Downtown", "Midtown", "Uptown"],
-    avatar: "/baker-Joshua-potrait.png",
-    coverImage: "/baker-sarah-workspace.jpg",
-    featured: true,
-  },
-  {
-    id: "mike-sweetcakes",
-    name: "Mike Chen",
-    businessName: "Mike's Sweet Cakes",
-    bio: "Fun and creative baker bringing joy through colorful birthday cakes and themed designs.",
-    specialties: ["Birthday Cakes", "Themed Cakes", "Character Cakes"],
-    yearsExperience: 5,
-    rating: 4.7,
-    totalReviews: 89,
-    isVerified: true,
-    deliveryZones: ["Eastside", "Westside", "Central"],
-    avatar: "/optimized/baker-mike-workspace.webp",
-    coverImage: "/optimized/baker-mike-workspace.webp",
-    featured: false,
-  },
-  {
-    id: "emma-delights",
-    name: "Emma Williams",
-    businessName: "Emma's Delightful Treats",
-    bio: "Artisanal baker focused on organic ingredients and beautiful presentation for all occasions.",
-    specialties: ["Cupcakes", "Organic Baking", "Gluten-Free"],
-    yearsExperience: 6,
-    rating: 4.8,
-    totalReviews: 156,
-    isVerified: true,
-    deliveryZones: ["Northside", "Downtown", "Suburbs"],
-    avatar: "/optimized/baker-emma-workspace.webp",
-    coverImage: "/optimized/baker-emma-workspace.webp",
-    featured: true,
-  },
-]
+import { bakers } from "@/lib/catalog"
 
 export default function BakersPage() {
   return (
@@ -66,7 +20,7 @@ export default function BakersPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {bakers.map((baker) => (
-            <Card key={baker.id} className="group hover:shadow-lg transition-all duration-300 overflow-hidden">
+            <Card key={baker.id} className="group relative hover:shadow-lg transition-all duration-300 overflow-hidden">
               <div className="relative h-32">
                 <CustomImage
                   src={baker.coverImage || "/placeholder.jpg"}
@@ -88,19 +42,17 @@ export default function BakersPage() {
                     Verified
                   </Badge>
                 )}
-              </div>
-
-              {/* Baker Avatar */}
-              <div className="absolute -bottom-6 left-6">
-                <div className="w-12 h-12 rounded-full border-4 border-background overflow-hidden">
-                  <CustomImage
-                    src={baker.avatar || "/placeholder-user.jpg"}
-                    alt={baker.name}
-                    className="object-cover w-full h-full"
-                    static
-                    width={48}
-                    height={48}
-                  />
+                <div className="absolute -bottom-6 left-6">
+                  <div className="w-12 h-12 rounded-full border-4 border-background overflow-hidden bg-background">
+                    <CustomImage
+                      src={baker.avatar || "/placeholder-user.jpg"}
+                      alt={baker.name}
+                      className="object-cover w-full h-full"
+                      static
+                      width={48}
+                      height={48}
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -113,15 +65,19 @@ export default function BakersPage() {
                 </div>
 
                 <div className="flex items-center gap-2 mb-3">
-                  <div className="flex items-center gap-1">
-                    <Star className="h-4 w-4 fill-secondary text-secondary" />
-                    <span className="text-sm font-medium">{baker.rating}</span>
-                    <span className="text-sm text-muted-foreground">({baker.totalReviews})</span>
-                  </div>
-                  <div className="flex items-center gap-1 text-sm text-muted-foreground">
-                    <Clock className="h-3 w-3" />
-                    <span>{baker.yearsExperience} years</span>
-                  </div>
+                  {baker.rating != null && baker.totalReviews != null && (
+                    <div className="flex items-center gap-1">
+                      <Star className="h-4 w-4 fill-secondary text-secondary" />
+                      <span className="text-sm font-medium">{baker.rating}</span>
+                      <span className="text-sm text-muted-foreground">({baker.totalReviews})</span>
+                    </div>
+                  )}
+                  {baker.yearsExperience != null && (
+                    <div className="flex items-center gap-1 text-sm text-muted-foreground">
+                      <Clock className="h-3 w-3" />
+                      <span>{baker.yearsExperience} years</span>
+                    </div>
+                  )}
                 </div>
 
                 <p className="text-sm text-muted-foreground mb-4 line-clamp-2 text-pretty">{baker.bio}</p>
@@ -147,11 +103,11 @@ export default function BakersPage() {
                 </div>
 
                 <div className="flex gap-2">
-                  <Button className="flex-1" size="sm">
-                    View Profile
+                  <Button className="flex-1" size="sm" asChild>
+                    <Link href={`/bakers/${baker.id}`}>View Profile</Link>
                   </Button>
-                  <Button variant="outline" size="sm">
-                    Message
+                  <Button variant="outline" size="sm" asChild>
+                    <Link href="/contact">Message</Link>
                   </Button>
                 </div>
               </CardContent>
@@ -166,7 +122,9 @@ export default function BakersPage() {
               Share your passion for baking with customers who appreciate artisanal quality. Join our marketplace and
               grow your business.
             </p>
-            <Button size="lg">Apply to Become a Baker</Button>
+            <Button size="lg" asChild>
+              <Link href="/baker-signup">Apply to Become a Baker</Link>
+            </Button>
           </div>
         </div>
       </main>

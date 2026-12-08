@@ -5,153 +5,15 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Star, Heart, ShoppingCart } from "lucide-react"
 import Image from "next/image"
-
-const trendingProducts = [
-  {
-    id: "1",
-    name: "Elegant Three-Tier Wedding Cake",
-    baker: "Sarah's Sweet Creations",
-    bakerId: "sarah-baker",
-    price: { USD: 450, GBP: 350, NGN: 650000 },
-    currency: "USD",
-    rating: 4.9,
-    reviewCount: 127,
-    image: "/optimized/elegant-wedding-cake-three-tier.webp",
-    category: "Wedding Cakes",
-    preparationTime: "72 hours",
-    isCustomizable: true,
-  },
-  {
-    id: "2",
-    name: "Rainbow Unicorn Birthday Cake",
-    baker: "Mike's Sweet Cakes",
-    bakerId: "mike-sweetcakes",
-    price: { USD: 85, GBP: 65, NGN: 120000 },
-    currency: "USD",
-    rating: 4.7,
-    reviewCount: 89,
-    image: "/optimized/rainbow-unicorn-birthday-cake.webp",
-    category: "Birthday Cakes",
-    preparationTime: "24 hours",
-    isCustomizable: true,
-  },
-  {
-    id: "3",
-    name: "Gourmet Cupcake Dozen",
-    baker: "Emma's Delightful Treats",
-    bakerId: "emma-delights",
-    price: { USD: 36, GBP: 28, NGN: 52000 },
-    currency: "USD",
-    rating: 4.8,
-    reviewCount: 156,
-    image: "/optimized/gourmet-cupcakes-dozen-assorted.webp",
-    category: "Cupcakes",
-    preparationTime: "4 hours",
-    isCustomizable: false,
-  },
-  {
-    id: "4",
-    name: "Chocolate Ganache Celebration Cake",
-    baker: "Sarah's Sweet Creations",
-    bakerId: "sarah-baker",
-    price: { USD: 125, GBP: 95, NGN: 180000 },
-    currency: "USD",
-    rating: 4.9,
-    reviewCount: 203,
-    image: "/optimized/chocolate-ganache-celebration-cake.webp",
-    category: "Birthday Cakes",
-    preparationTime: "48 hours",
-    isCustomizable: true,
-  },
-  {
-    id: "5",
-    name: "Beautiful Custom Wedding Cake",
-    baker: "Joshua's Masterpiece",
-    bakerId: "joshua-masterpiece",
-    price: { USD: 380, GBP: 290, NGN: 550000 },
-    currency: "USD",
-    rating: 4.8,
-    reviewCount: 94,
-    image: "/optimized/beautiful-custom-wedding-cake-elegant-design.webp",
-    category: "Wedding Cakes",
-    preparationTime: "72 hours",
-    isCustomizable: true,
-  },
-  {
-    id: "6",
-    name: "Mother's Day Special Cake",
-    baker: "Emma's Delightful Treats",
-    bakerId: "emma-delights",
-    price: { USD: 95, GBP: 75, NGN: 135000 },
-    currency: "USD",
-    rating: 4.9,
-    reviewCount: 167,
-    image: "/optimized/mothers-cake.webp",
-    category: "Birthday Cakes",
-    preparationTime: "48 hours",
-    isCustomizable: true,
-  },
-  {
-    id: "7",
-    name: "Corporate Logo Cake",
-    baker: "Mike's Sweet Cakes",
-    bakerId: "mike-sweetcakes",
-    price: { USD: 150, GBP: 115, NGN: 215000 },
-    currency: "USD",
-    rating: 4.7,
-    reviewCount: 78,
-    image: "/optimized/corporate-logo-cake-professional.webp",
-    category: "Corporate Events",
-    preparationTime: "48 hours",
-    isCustomizable: true,
-  },
-  {
-    id: "8",
-    name: "Artisanal Pastries Selection",
-    baker: "Sarah's Sweet Creations",
-    bakerId: "sarah-baker",
-    price: { USD: 45, GBP: 35, NGN: 65000 },
-    currency: "USD",
-    rating: 4.6,
-    reviewCount: 112,
-    image: "/optimized/artisanal-pastries-fresh-baked.webp",
-    category: "Pastries",
-    preparationTime: "6 hours",
-    isCustomizable: false,
-  },
-  {
-    id: "9",
-    name: "Bento Cake Collection",
-    baker: "Emma's Delightful Treats",
-    bakerId: "emma-delights",
-    price: { USD: 25, GBP: 20, NGN: 36000 },
-    currency: "USD",
-    rating: 4.8,
-    reviewCount: 89,
-    image: "/optimized/birthday2.webp",
-    category: "Bento Cakes",
-    preparationTime: "12 hours",
-    isCustomizable: true,
-  },
-  {
-    id: "10",
-    name: "Savory Baked Goods Selection",
-    baker: "Joshua's Masterpiece",
-    bakerId: "joshua-masterpiece",
-    price: { USD: 55, GBP: 42, NGN: 78000 },
-    currency: "USD",
-    rating: 4.7,
-    reviewCount: 134,
-    image: "/optimized/savory-baked-goods-selection.webp",
-    category: "Savory Items",
-    preparationTime: "8 hours",
-    isCustomizable: false,
-  }
-]
+import { products as trendingProducts } from "@/lib/catalog"
 
 // Using React.memo to prevent unnecessary re-renders of trending products
 // This component renders static product data and doesn't need frequent updates
-export const TrendingProducts = memo(function TrendingProducts() {
+export const TrendingProducts = memo(function TrendingProducts({
+  showViewAll = true,
+}: {
+  showViewAll?: boolean
+}) {
   return (
     <section className="section-spacing">
       <div className="container mx-auto container-spacing">
@@ -163,9 +25,11 @@ export const TrendingProducts = memo(function TrendingProducts() {
             </p>
           </div>
 
-          <Link href="/trending" className="hidden sm:block">
-            <Button variant="outline" className="touch-target focus-ring">View All Trending</Button>
-          </Link>
+          {showViewAll && (
+            <Button variant="outline" className="touch-target focus-ring hidden sm:inline-flex" asChild>
+              <Link href="/trending">View All Trending</Link>
+            </Button>
+          )}
         </div>
 
         {/* Products Grid - Mobile-first responsive */}
@@ -234,11 +98,13 @@ export const TrendingProducts = memo(function TrendingProducts() {
           ))}
         </div>
 
-        <div className="text-center mt-6 sm:hidden">
-          <Link href="/trending">
-            <Button variant="outline" className="touch-target focus-ring">View All Trending</Button>
-          </Link>
-        </div>
+        {showViewAll && (
+          <div className="text-center mt-6 sm:hidden">
+            <Button variant="outline" className="touch-target focus-ring" asChild>
+              <Link href="/trending">View All Trending</Link>
+            </Button>
+          </div>
+        )}
       </div>
     </section>
   )
