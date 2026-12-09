@@ -50,13 +50,13 @@ export default function OrderPage() {
                   </a>
                   
                   <a 
-                    href="mailto:support@zereth-cakes-hub.com" 
+                    href="mailto:emmachuka@gmail.com" 
                     className="flex items-center gap-3 text-foreground hover:text-primary transition-colors"
                   >
                     <div className="bg-primary/10 p-2 rounded-lg">
                       <Mail className="h-5 w-5 text-primary" />
                     </div>
-                    <span>support@zereth-cakes-hub.com</span>
+                    <span>emmachuka@gmail.com</span>
                   </a>
                 </div>
                 

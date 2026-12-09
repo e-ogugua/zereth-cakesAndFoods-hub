@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage() {
           <h2 className="mb-2 text-xl font-semibold text-foreground">Who we are</h2>
           <p>
             Zereth Cakes Hub is a bakery site for custom cakes and related orders. You can reach us at{" "}
-            <a className="text-primary hover:underline" href="mailto:support@zereth-cakes-hub.com">support@zereth-cakes-hub.com</a>{" "}
+            <a className="text-primary hover:underline" href="mailto:emmachuka@gmail.com">emmachuka@gmail.com</a>{" "}
             or +234 806 014 7046.
           </p>
         </section>

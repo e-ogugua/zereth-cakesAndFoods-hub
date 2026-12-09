@@ -47,7 +47,7 @@ export function Footer() {
                 <Phone className="h-5 w-5" />
               </a>
               <a
-                href="mailto:support@zereth-cakes-hub.com"
+                href="mailto:emmachuka@gmail.com"
                 className="inline-flex h-11 w-11 items-center justify-center text-primary-foreground/80 hover:text-white transition-colors"
                 aria-label="Email"
               >
