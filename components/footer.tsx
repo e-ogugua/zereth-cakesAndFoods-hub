@@ -41,14 +41,14 @@ export function Footer() {
             <div className="flex gap-3">
               <a
                 href="tel:+2348060147046"
-                className="text-primary-foreground/80 hover:text-white transition-colors"
+                className="inline-flex h-11 w-11 items-center justify-center text-primary-foreground/80 hover:text-white transition-colors"
                 aria-label="Phone"
               >
                 <Phone className="h-5 w-5" />
               </a>
               <a
                 href="mailto:support@zereth-cakes-hub.com"
-                className="text-primary-foreground/80 hover:text-white transition-colors"
+                className="inline-flex h-11 w-11 items-center justify-center text-primary-foreground/80 hover:text-white transition-colors"
                 aria-label="Email"
               >
                 <Mail className="h-4 w-4" />
@@ -57,7 +57,7 @@ export function Footer() {
                 href="https://instagram.com/zerethfoods"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary-foreground/80 hover:text-white transition-colors"
+                className="inline-flex h-11 w-11 items-center justify-center text-primary-foreground/80 hover:text-white transition-colors"
                 aria-label="Instagram"
               >
                 <Instagram className="h-5 w-5" />
@@ -66,7 +66,7 @@ export function Footer() {
                 href="https://facebook.com/zerethfoods"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary-foreground/80 hover:text-white transition-colors"
+                className="inline-flex h-11 w-11 items-center justify-center text-primary-foreground/80 hover:text-white transition-colors"
                 aria-label="Facebook"
               >
                 <Facebook className="h-5 w-5" />

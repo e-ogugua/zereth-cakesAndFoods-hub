@@ -2,7 +2,7 @@ import Link from "next/link"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Star, MapPin, Clock, Award } from "lucide-react"
+import { MapPin, Clock, Award } from "lucide-react"
 import { CustomImage } from "@/components/ui/Image"
 import { bakers } from "@/lib/catalog"
 
@@ -65,13 +65,6 @@ export default function BakersPage() {
                 </div>
 
                 <div className="flex items-center gap-2 mb-3">
-                  {baker.rating != null && baker.totalReviews != null && (
-                    <div className="flex items-center gap-1">
-                      <Star className="h-4 w-4 fill-secondary text-secondary" />
-                      <span className="text-sm font-medium">{baker.rating}</span>
-                      <span className="text-sm text-muted-foreground">({baker.totalReviews})</span>
-                    </div>
-                  )}
                   {baker.yearsExperience != null && (
                     <div className="flex items-center gap-1 text-sm text-muted-foreground">
                       <Clock className="h-3 w-3" />

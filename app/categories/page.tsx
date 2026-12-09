@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Search, Star, Heart, ShoppingCart, SlidersHorizontal } from "lucide-react"
+import { Search, Heart, ShoppingCart, SlidersHorizontal } from "lucide-react"
 import { OptimizedImage } from "@/components/ui/optimized-image"
 
 const products = [
@@ -260,11 +260,6 @@ export default function CategoriesPage() {
                   </p>
                 </div>
 
-                <div className="flex items-center gap-1 mb-2">
-                  <Star className="h-4 w-4 fill-secondary text-secondary" />
-                  <span className="text-sm font-medium">{product.rating}</span>
-                  <span className="text-sm text-muted-foreground">({product.reviewCount})</span>
-                </div>
 
                 <div className="flex items-center justify-between mb-3">
                   <div className="text-lg font-bold text-foreground">${product.price}</div>

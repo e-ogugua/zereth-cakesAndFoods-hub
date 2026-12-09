@@ -31,10 +31,6 @@ const MeetJoshua = dynamic(() => import('@/components/meet-joshua').then(mod => 
   loading: () => <div className="h-96 bg-muted animate-pulse rounded-lg" />
 });
 
-const Testimonials = dynamic(() => import('@/components/testimonials').then(mod => ({ default: mod.Testimonials })), {
-  loading: () => <div className="h-96 bg-muted animate-pulse rounded-lg" />
-});
-
 const Newsletter = dynamic(() => import('@/components/newsletter').then(mod => ({ default: mod.Newsletter })), {
   loading: () => <div className="h-96 bg-muted animate-pulse rounded-lg" />
 });
@@ -133,10 +129,6 @@ export function HomeClient() {
         <MeetJoshua />
       </Suspense>
 
-      {/* Testimonials */}
-      <Suspense fallback={<div className="h-96 bg-muted animate-pulse rounded-lg" />}>
-        <Testimonials />
-      </Suspense>
 
       {/* Newsletter */}
       <Suspense fallback={<div className="h-96 bg-muted animate-pulse rounded-lg" />}>

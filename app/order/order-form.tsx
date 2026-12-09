@@ -76,7 +76,7 @@ export function OrderForm() {
           <Label htmlFor="name">Your Name *</Label>
           <Input
             id="name"
-            placeholder="John Doe"
+            placeholder="Adaeze Okonkwo"
             {...form.register('name')}
             error={form.formState.errors.name?.message}
           />

@@ -5,7 +5,7 @@ import { notFound } from "next/navigation"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { bakers, formatCatalogPrice, getBaker, getProductsByBaker } from "@/lib/catalog"
-import { Award, Clock, MapPin, Star } from "lucide-react"
+import { Award, Clock, MapPin } from "lucide-react"
 
 type BakerPageProps = {
   params: { slug: string }
@@ -78,12 +78,6 @@ export default function BakerPage({ params }: BakerPageProps) {
         <p className="mb-6 max-w-3xl text-lg text-muted-foreground">{baker.bio}</p>
 
         <div className="mb-8 flex flex-wrap gap-4 text-sm text-muted-foreground">
-          {baker.rating != null && baker.totalReviews != null && (
-            <span className="inline-flex items-center gap-1">
-              <Star className="h-4 w-4 fill-secondary text-secondary" />
-              {baker.rating} ({baker.totalReviews})
-            </span>
-          )}
           {baker.yearsExperience != null && (
             <span className="inline-flex items-center gap-1">
               <Clock className="h-4 w-4" />

@@ -3,7 +3,7 @@ import { memo } from "react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Star, Heart, ShoppingCart } from "lucide-react"
+import { Heart, ShoppingCart } from "lucide-react"
 import Image from "next/image"
 import { products as trendingProducts } from "@/lib/catalog"
 
@@ -75,11 +75,6 @@ export const TrendingProducts = memo(function TrendingProducts({
                     by {product.baker}
                   </Link>
 
-                  <div className="flex items-center gap-1 mb-3">
-                    <Star className="h-4 w-4 fill-secondary text-secondary" />
-                    <span className="text-sm font-medium">{product.rating}</span>
-                    <span className="text-sm text-muted-foreground">({product.reviewCount})</span>
-                  </div>
                 </div>
 
                 <div className="flex items-center justify-between mb-4">
