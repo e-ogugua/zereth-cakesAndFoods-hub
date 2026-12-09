@@ -62,7 +62,7 @@ export const TrendingProducts = memo(function TrendingProducts({
 
               <CardContent className="p-4 flex flex-col h-full">
                 <div className="flex-grow mb-3">
-                  <Link href={`/products/${product.id}`}>
+                  <Link href={`/products/${product.id}`} className="block py-2 -my-2">
                     <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-2 text-balance mb-2">
                       {product.name}
                     </h3>
@@ -70,7 +70,7 @@ export const TrendingProducts = memo(function TrendingProducts({
 
                   <Link
                     href={`/bakers/${product.bakerId}`}
-                    className="text-sm text-muted-foreground hover:text-primary transition-colors mb-2 block"
+                    className="text-sm text-muted-foreground hover:text-primary transition-colors mb-2 block py-3 -my-3"
                   >
                     by {product.baker}
                   </Link>

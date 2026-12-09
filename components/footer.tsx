@@ -78,10 +78,10 @@ export function Footer() {
           <div>
             <h4 className="font-semibold text-white mb-4">Quick Links</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link href="/about" className="text-primary-foreground/90 hover:text-white transition-colors">About</Link></li>
-              <li><Link href="/services" className="text-primary-foreground/90 hover:text-white transition-colors">Services</Link></li>
-              <li><Link href="/gallery" className="text-primary-foreground/90 hover:text-white transition-colors">Gallery</Link></li>
-              <li><Link href="/contact" className="text-primary-foreground/90 hover:text-white transition-colors">Contact</Link></li>
+              <li><Link href="/about" className="inline-block py-3.5 -my-3.5 text-primary-foreground/90 hover:text-white transition-colors">About</Link></li>
+              <li><Link href="/services" className="inline-block py-3.5 -my-3.5 text-primary-foreground/90 hover:text-white transition-colors">Services</Link></li>
+              <li><Link href="/gallery" className="inline-block py-3.5 -my-3.5 text-primary-foreground/90 hover:text-white transition-colors">Gallery</Link></li>
+              <li><Link href="/contact" className="inline-block py-3.5 -my-3.5 text-primary-foreground/90 hover:text-white transition-colors">Contact</Link></li>
             </ul>
           </div>
 
@@ -91,11 +91,11 @@ export function Footer() {
             <div className="space-y-2 text-sm text-primary-foreground/90">
               <div className="flex items-center gap-2">
                 <Phone className="h-4 w-4" />
-                <a href="tel:+2348060147046" className="hover:text-white transition-colors">+234 806 014 7046</a>
+                <a href="tel:+2348060147046" className="inline-block py-3 -my-3 hover:text-white transition-colors">+234 806 014 7046</a>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="h-4 w-4" />
-                <a href="mailto:genjoshsnr@gmail.com" className="hover:text-white transition-colors">genjoshsnr@gmail.com</a>
+                <a href="mailto:genjoshsnr@gmail.com" className="inline-block py-3 -my-3 hover:text-white transition-colors">genjoshsnr@gmail.com</a>
               </div>
               <div className="flex items-center gap-2">
                 <MapPin className="h-4 w-4" />
@@ -109,9 +109,9 @@ export function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center text-sm text-primary-foreground/80">
             <p>&copy; {year ? `${year} ` : ""}Zereth Cakes Hub. All rights reserved.</p>
             <div className="flex items-center gap-4 mt-2 md:mt-0">
-              <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy</Link>
+              <Link href="/privacy-policy" className="inline-block py-3 -my-3 hover:text-white transition-colors">Privacy</Link>
               <span className="text-primary-foreground/30">•</span>
-              <Link href="/terms-of-service" className="hover:text-white transition-colors">Terms</Link>
+              <Link href="/terms-of-service" className="inline-block py-3 -my-3 hover:text-white transition-colors">Terms</Link>
             </div>
           </div>
         </div>
