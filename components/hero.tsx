@@ -55,7 +55,7 @@ export function Hero() {
                 </a>
               </Button>
               <Button asChild variant="secondary" size="lg" className="text-lg px-8">
-                <a href="mailto:support@zereth-cakes-hub.com?subject=Cake%20Consultation%20Request" className="flex items-center">
+                <a href="mailto:emmachuka@gmail.com?subject=Cake%20Consultation%20Request" className="flex items-center">
                   <Mail className="h-5 w-5 mr-2" />
                   Book Consultation
                 </a>

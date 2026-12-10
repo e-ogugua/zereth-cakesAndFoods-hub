@@ -45,7 +45,7 @@ export function CurrencySwitcher() {
   return (
     <div className="relative inline-block">
       <button
-        className="flex items-center gap-1 px-2 py-1.5 text-xs font-medium bg-white border border-gray-200 rounded-md shadow-sm hover:border-red-300 hover:shadow-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
+        className="relative before:absolute before:-inset-y-2.5 before:inset-x-0 before:content-[''] flex items-center gap-1 px-2 py-1.5 text-xs font-medium bg-white border border-gray-200 rounded-md shadow-sm hover:border-red-300 hover:shadow-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
         onClick={() => setIsOpen(!isOpen)}
         type="button"
         data-currency-button

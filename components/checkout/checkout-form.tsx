@@ -274,7 +274,7 @@ export function CheckoutForm({ items, subtotal, onPaymentComplete }: CheckoutFor
                   </div>
                   <div className="col-span-2">
                     <Label htmlFor="cardName">Cardholder Name</Label>
-                    <Input id="cardName" placeholder="John Doe" className="mt-2" />
+                    <Input id="cardName" placeholder="Name on card" className="mt-2" />
                   </div>
                 </div>
               </div>

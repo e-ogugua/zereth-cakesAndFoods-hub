@@ -45,7 +45,7 @@ export default function TermsOfServicePage() {
           <h2 className="mb-2 text-xl font-semibold text-foreground">Contact</h2>
           <p>
             Questions about an order or these terms:{" "}
-            <a className="text-primary hover:underline" href="mailto:support@zereth-cakes-hub.com">support@zereth-cakes-hub.com</a>
+            <a className="text-primary hover:underline" href="mailto:emmachuka@gmail.com">emmachuka@gmail.com</a>
             , +234 806 014 7046, or the{" "}
             <Link href="/contact" className="text-primary hover:underline">contact page</Link>.
             How we handle messages is described in the{" "}

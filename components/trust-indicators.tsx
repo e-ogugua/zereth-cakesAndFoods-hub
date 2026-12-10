@@ -1,4 +1,4 @@
-import { Shield, Clock, Award, Users, Truck, Heart, Star } from "lucide-react"
+import { Shield, Clock, Award, Users, Truck, Heart } from "lucide-react"
 import { memo } from "react"
 
 const trustStats = [
@@ -68,63 +68,6 @@ export const TrustIndicators = memo(function TrustIndicators() {
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Testimonials - Mobile-optimized layout */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
-          <div className="bg-background rounded-lg p-4 sm:p-6 shadow-sm border border-border/50 hover:border-primary/20 transition-colors">
-            <div className="flex items-center gap-1 mb-3">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="h-4 w-4 fill-secondary text-secondary" />
-              ))}
-            </div>
-            <p className="text-muted-foreground mb-4 text-sm sm:text-base">
-              &ldquo;The custom wedding cake met all our expectations. The design was well-executed and the flavor was excellent. Our clients were very satisfied.&rdquo;
-            </p>
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-muted rounded-full"></div>
-              <div>
-                <div className="font-semibold text-sm">Emily & James</div>
-                <div className="text-xs text-muted-foreground">Wedding Couple</div>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-background rounded-lg p-4 sm:p-6 shadow-sm border border-border/50 hover:border-primary/20 transition-colors">
-            <div className="flex items-center gap-1 mb-3">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="h-4 w-4 fill-secondary text-secondary" />
-              ))}
-            </div>
-            <p className="text-muted-foreground mb-4 text-sm sm:text-base">
-              &ldquo;We regularly order cakes for corporate events from Zereth Cakes. The quality is consistent and they deliver on time with professional presentation.&rdquo;
-            </p>
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-muted rounded-full"></div>
-              <div>
-                <div className="font-semibold text-sm">David Chen</div>
-                <div className="text-xs text-muted-foreground">Event Manager</div>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-background rounded-lg p-4 sm:p-6 shadow-sm border border-border/50 hover:border-primary/20 transition-colors sm:col-span-2 lg:col-span-1">
-            <div className="flex items-center gap-1 mb-3">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="h-4 w-4 fill-secondary text-secondary" />
-              ))}
-            </div>
-            <p className="text-muted-foreground mb-4 text-sm sm:text-base">
-              &ldquo;I have ordered several birthday cakes from Zereth Cakes. The quality and service have been consistently good.&rdquo;
-            </p>
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-muted rounded-full"></div>
-              <div>
-                <div className="font-semibold text-sm">Maria Rodriguez</div>
-                <div className="text-xs text-muted-foreground">Parent</div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>

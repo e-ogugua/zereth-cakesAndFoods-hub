@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Star, Heart, ShoppingCart, Grid, List, ChevronDown, ChevronUp } from 'lucide-react';
+import { Heart, ShoppingCart, Grid, List, ChevronDown, ChevronUp } from 'lucide-react';
 
 const allProducts = [
   // Wedding Cakes
@@ -537,11 +537,6 @@ export const ProductShowcase = memo(function ProductShowcase() {
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-1 mb-3">
-                    <Star className="h-4 w-4 fill-secondary text-secondary" />
-                    <span className="text-sm font-medium">{product.rating}</span>
-                    <span className="text-sm text-muted-foreground">({product.reviewCount})</span>
-                  </div>
 
                   <div className="flex items-center justify-between mb-4">
                     <div className="text-lg font-bold text-foreground">

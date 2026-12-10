@@ -5,7 +5,6 @@ import { notFound } from "next/navigation"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { formatCatalogPrice, getBaker, getProduct, products } from "@/lib/catalog"
-import { Star } from "lucide-react"
 
 type ProductPageProps = {
   params: { id: string }
@@ -75,11 +74,6 @@ export default function ProductPage({ params }: ProductPageProps) {
             </p>
           )}
 
-          <div className="mb-6 flex items-center gap-1 text-sm">
-            <Star className="h-4 w-4 fill-secondary text-secondary" />
-            <span className="font-medium">{product.rating}</span>
-            <span className="text-muted-foreground">({product.reviewCount} reviews in the catalog)</span>
-          </div>
 
           <dl className="mb-6 grid grid-cols-1 gap-3 text-sm sm:grid-cols-3">
             <div className="rounded-lg border bg-background p-3">
