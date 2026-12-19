@@ -2,6 +2,15 @@ import { type NextRequest, NextResponse } from "next/server"
 
 export async function POST(request: NextRequest) {
   try {
+    // These endpoints are MOCK implementations returning simulated payment
+    // links/secrets. They must never confirm real payments. Real processing
+    // requires server-side verification with the provider's secret key.
+    if (process.env.PAYMENTS_LIVE !== 'true') {
+      return NextResponse.json(
+        { error: 'Online payments are not enabled. Please contact us to complete your order.' },
+        { status: 501 }
+      )
+    }
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { amount: _amount, currency: _currency, payment_method: _paymentMethod } = await request.json()
 
